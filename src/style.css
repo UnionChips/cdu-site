@@ -343,6 +343,37 @@ a {
   margin-top: 1.6rem;
 }
 
+.studio-band {
+  padding-bottom: 0.4rem;
+}
+
+.studio-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1.15rem 1.25rem;
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.studio-card h2 {
+  margin: 0;
+  color: var(--cream);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+.studio-card p {
+  max-width: 38rem;
+  margin-top: 0.4rem;
+  color: var(--slate-soft);
+}
+
+.studio-card .button {
+  flex: 0 0 auto;
+}
+
 .frame {
   position: relative;
 }
