@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CDU sign-ups</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#admin-main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-bar">
+        <a class="brand" href="./">
+          <span class="brand-lockup">
+            <span class="brand-name">CDU</span>
+            <span class="brand-full">Sign-ups</span>
+          </span>
+        </a>
+        <a class="header-mail" href="./">Back to the site</a>
+      </div>
+    </header>
+    <main id="admin-main" class="admin wrap" tabindex="-1">
+      <h1>Sign-ups</h1>
+      <form id="login" class="signup signup-plain">
+        <p class="form-note">This page is for Stum. The password comes from the server environment, not from this page.</p>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required /></label>
+        <button class="button" type="submit">Sign in</button>
+        <p class="form-error" data-error hidden role="alert"></p>
+      </form>
+      <section id="board" hidden>
+        <div class="admin-bar">
+          <p id="total"></p>
+          <button class="button button-ghost" id="logout" type="button">Sign out</button>
+        </div>
+        <ul class="counts" id="counts"></ul>
+        <form id="filters" class="filters">
+          <label>Search <input name="q" type="search" /></label>
+          <label>Type
+            <select name="kind">
+              <option value="">All</option>
+              <option value="list">List</option>
+              <option value="band">Band form</option>
+            </select>
+          </label>
+          <label>Crew
+            <select name="crew">
+              <option value="">All</option>
+              <option>Software</option>
+              <option>Robotics</option>
+              <option>Construction</option>
+              <option>Food</option>
+              <option>Band</option>
+            </select>
+          </label>
+          <label class="checkline"><input name="band" type="checkbox" value="1" /> Band interest</label>
+          <label>Town <input name="town" /></label>
+          <label>From <input name="from" type="date" /></label>
+          <label>To <input name="to" type="date" /></label>
+          <button class="button" type="submit">Filter</button>
+          <a class="button button-ghost" id="csv" href="/api/admin/export.csv">Export CSV</a>
+        </form>
+        <p class="form-error" id="board-error" hidden role="alert"></p>
+        <div class="table-wrap">
+          <table>
+            <caption>Stored sign-ups</caption>
+            <thead>
+              <tr>
+                <th>When</th>
+                <th>Type</th>
+                <th>Name</th>
+                <th>Town</th>
+                <th>Contact</th>
+                <th>Roles</th>
+                <th>Crews</th>
+                <th>Instrument</th>
+                <th>Style</th>
+                <th>Music</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./src/admin.js"></script>
+  </body>
+</html>
