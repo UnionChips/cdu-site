@@ -4,8 +4,8 @@ import { defineConfig } from "vite";
 import { apiPlugin } from "./server/plugin.js";
 
 // Relative base keeps `npm run build && npm start` working at the domain root.
-// Set VITE_BASE_PATH=/cdu-site/ for GitHub project Pages, and VITE_BASE_PATH=/
-// when computerdevelopersunion.com is the site root.
+// The Pages workflow sets VITE_BASE_PATH=/ for computerdevelopersunion.com.
+// Use /cdu-site/ only when the site is served from the GitHub project path.
 function siteBase() {
   const configured = process.env.VITE_BASE_PATH;
   if (configured == null || configured === "") return "./";

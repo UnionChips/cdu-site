@@ -59,9 +59,9 @@ A static upload of `dist/` still serves the pages, but it does not store sign-up
 Pushes to `main` run `.github/workflows/pages.yml`. That workflow builds with:
 
 - `VITE_STATIC_MODE=true` — "Get on the list" and "Join the Union Band" open a prefilled email to Stum@ComputerDevelopersUnion.com. Nothing is stored, and the page does not say the sign-up was saved. `/admin` says the list is only on the full hosted version.
-- `VITE_BASE_PATH=/cdu-site/` — scripts, styles, images, and the QR code load at `https://unionchips.github.io/cdu-site/`.
+- `VITE_BASE_PATH=/` — scripts, styles, images, and the QR code load at `https://computerdevelopersunion.com/`. `public/CNAME` contains `computerdevelopersunion.com`.
 
-When `computerdevelopersunion.com` is added as the Pages domain, change `VITE_BASE_PATH` in that workflow to `/` and push again. Do not add a CNAME file until the domain is attached in the repository settings.
+Use `VITE_BASE_PATH=/cdu-site/` only if the site is served from `https://unionchips.github.io/cdu-site/` again.
 
 Leave both variables unset for `npm run build` and `npm start`. That build keeps relative URLs and the server-backed forms.
 

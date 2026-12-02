@@ -31,9 +31,8 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          # Project Pages path. Set this to / when computerdevelopersunion.com
-          # is the custom domain, then push to main. Do not add a CNAME here.
-          VITE_BASE_PATH: /cdu-site/
+          # Apex custom domain (public/CNAME). Use /cdu-site/ only for the project URL.
+          VITE_BASE_PATH: /
           VITE_STATIC_MODE: "true"
           NODE_OPTIONS: --experimental-sqlite
       - name: Setup Pages
