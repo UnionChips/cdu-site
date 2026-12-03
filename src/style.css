@@ -733,6 +733,7 @@ legend {
 #list,
 #crews,
 #halls,
+#store,
 #stickers,
 #tshirts,
 #mission,
@@ -812,6 +813,19 @@ legend {
 @media (min-width: 960px) {
   .nodes {
     grid-template-columns: minmax(16rem, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+  }
+}
+
+.store-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+@media (min-width: 900px) {
+  .store-grid {
+    grid-template-columns: 1fr 1fr;
     align-items: start;
   }
 }
