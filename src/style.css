@@ -782,6 +782,7 @@ legend {
 #store,
 #stickers,
 #tshirts,
+#porcupine-tee,
 #mission,
 #principles,
 #startups,
@@ -874,6 +875,12 @@ legend {
     grid-template-columns: 1fr 1fr;
     align-items: start;
   }
+}
+
+.store-views {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
 }
 
 .node-sticker .node-body p + p {
