@@ -94,6 +94,25 @@
             <a class="button" href="#list">Get on the list</a>
             <a class="button button-ghost" href="#union-band">Join the Union Band</a>
           </div>
+          <figure class="hero-feature">
+            <div class="hero-video-frame">
+              <video
+                id="hero-feature-video"
+                class="hero-video"
+                width="1280"
+                height="720"
+                poster="/assets/feature-video-poster.webp"
+                preload="metadata"
+                muted
+                playsinline
+                aria-label="A CDU drone lands by a tunnel in front of the Chicago skyline, a CDU train rolls out of the tunnel, and the drone flies off."
+              >
+                <source src="/assets/feature-video.mp4" type="video/mp4" />
+              </video>
+              <button type="button" class="hero-video-replay" hidden>Replay</button>
+            </div>
+            <figcaption>A CDU drone and train at the Chicago skyline.</figcaption>
+          </figure>
           <figure class="hero-figure">
             <div class="frame">
               <span class="tag">Concept art</span>
@@ -591,6 +610,33 @@
         <p>© ComDevsUnion</p>
       </div>
     </footer>
+    <script>
+      (function () {
+        var video = document.getElementById("hero-feature-video");
+        var replay = document.querySelector(".hero-video-replay");
+        if (!video || !replay) return;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function showReplay() {
+          replay.hidden = false;
+        }
+        function hideReplay() {
+          replay.hidden = true;
+        }
+        video.addEventListener("ended", showReplay);
+        replay.addEventListener("click", function () {
+          video.currentTime = 0;
+          var play = video.play();
+          if (play && play.then) play.then(hideReplay).catch(showReplay);
+          else hideReplay();
+        });
+        if (reduce) {
+          showReplay();
+          return;
+        }
+        var play = video.play();
+        if (play && play.then) play.catch(showReplay);
+      })();
+    </script>
     <script type="module" src="./src/signup.js"></script>
   </body>
 </html>
