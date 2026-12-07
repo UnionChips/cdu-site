@@ -195,6 +195,36 @@
         </div>
       </section>
 
+      <section class="union-robot" id="union-robot" aria-labelledby="union-robot-title">
+        <div class="wrap">
+          <header class="section-head">
+            <h2 id="union-robot-title">The Union Robot</h2>
+          </header>
+          <figure class="union-robot-feature">
+            <div class="union-robot-frame">
+              <span class="tag">Concept</span>
+              <video
+                id="union-robot-video"
+                class="union-robot-video"
+                width="848"
+                height="480"
+                poster="/assets/union-robot-poster.webp"
+                preload="metadata"
+                muted
+                loop
+                playsinline
+                autoplay
+                aria-label="An orange four-legged CDU Union Robot runs up a stone staircase at a mansion and jumps down onto the lawn."
+              >
+                <source src="/assets/union-robot.mp4" type="video/mp4" />
+              </video>
+              <button type="button" class="union-robot-play" hidden>Play</button>
+            </div>
+            <figcaption>The Union Robot, on four extending legs, climbing the stairs and landing a jump. Concept video.</figcaption>
+          </figure>
+        </div>
+      </section>
+
       <section class="block" id="crews" aria-labelledby="crews-title">
         <div class="wrap">
           <header class="section-head">
@@ -644,6 +674,45 @@
         <p>© ComDevsUnion</p>
       </div>
     </footer>
+    <script>
+      (function () {
+        var video = document.getElementById("union-robot-video");
+        var playBtn = document.querySelector(".union-robot-play");
+        if (video && playBtn) {
+          var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          function showPlay() {
+            playBtn.hidden = false;
+          }
+          function hidePlay() {
+            playBtn.hidden = true;
+          }
+          function tryPlay() {
+            var play = video.play();
+            if (play && play.then) play.then(hidePlay).catch(showPlay);
+            else hidePlay();
+          }
+          playBtn.addEventListener("click", function () {
+            video.muted = true;
+            tryPlay();
+          });
+          if (reduce) {
+            video.removeAttribute("autoplay");
+            video.pause();
+            showPlay();
+          } else if ("IntersectionObserver" in window) {
+            var io = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) tryPlay();
+                else video.pause();
+              });
+            }, { threshold: 0.25 });
+            io.observe(video);
+          } else {
+            tryPlay();
+          }
+        }
+      })();
+    </script>
     <script>
       (function () {
         var video = document.getElementById("hero-feature-video");
