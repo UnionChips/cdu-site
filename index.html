@@ -77,6 +77,7 @@
           <a href="#crews">Crew</a>
           <a href="#union-band">Band</a>
           <a href="#halls">Halls</a>
+          <a href="#comments">Comments</a>
           <a href="#store">Store</a>
           <a href="https://unionchips.github.io/music_with_wiz_hank/" target="_blank" rel="noopener noreferrer">Hank's Studio <span class="sr-only">(opens in a new tab)</span></a>
         </nav>
@@ -491,6 +492,40 @@
         </div>
       </section>
 
+      <section class="block" id="comments" aria-labelledby="comments-title">
+        <div class="wrap">
+          <header class="section-head">
+            <h2 id="comments-title">Comments</h2>
+            <p class="section-lead">Notes on the Union Halls. Stum reads each comment before it appears here.</p>
+          </header>
+          <div class="comments-grid">
+            <div class="comment-list" data-comment-list>
+              <article class="comment">
+                <p class="kicker"><span class="pill">Possible example</span></p>
+                <p class="comment-name">Stum</p>
+                <p class="comment-body">Here's a possible example of how Hall ownership could work. A retired engineer owns part of the Austin Union Hall and wants to build a dinner table, but he doesn't want to build his own workshop. As an owner, his job gets priority, so he uses the workshop at the San Antonio Union Hall. Owners earn their share with their talent, and the Halls share their shops.</p>
+              </article>
+            </div>
+            <form class="signup signup-plain" data-comment-form>
+              <p class="form-note">Sending a comment opens an email to Stum. Nothing is posted on this page until he approves it. Or <a href="mailto:Stum@ComputerDevelopersUnion.com?subject=Website%20comment">email Stum</a> directly.</p>
+              <div class="hp" aria-hidden="true">
+                <label>Company website <input name="company_website" tabindex="-1" autocomplete="off" /></label>
+              </div>
+              <div class="fields">
+                <label>Name <input name="Name" autocomplete="name" maxlength="80" required /></label>
+                <label>Comment <textarea name="Comment" rows="6" maxlength="2000" required></textarea></label>
+              </div>
+              <button class="button" type="submit">Send comment to Stum</button>
+              <p class="form-status" data-status hidden role="status"></p>
+              <p class="form-error" data-error hidden role="alert"></p>
+              <noscript>
+                <p class="form-note">This form needs JavaScript to open the email. You can still <a href="mailto:Stum@ComputerDevelopersUnion.com?subject=Website%20comment">email Stum</a>.</p>
+              </noscript>
+            </form>
+          </div>
+        </div>
+      </section>
+
       <section class="block" id="store" aria-labelledby="store-title">
         <div class="wrap">
           <header class="section-head">
@@ -687,6 +722,7 @@
             <li><a href="https://x.com/ComDevsUnion" target="_blank" rel="me noopener noreferrer">X @ComDevsUnion</a></li>
             <li><a href="https://www.youtube.com/@Comdevsunion" target="_blank" rel="noopener noreferrer">YouTube @Comdevsunion</a></li>
             <li><a href="https://github.com/UnionChips" target="_blank" rel="me noopener noreferrer">GitHub</a></li>
+            <li><a href="#comments">Comments</a></li>
             <li><a href="#store">Store</a></li>
             <li><a href="https://unionchips.github.io/music_with_wiz_hank/" target="_blank" rel="noopener noreferrer">Hank's Studio</a></li>
           </ul>
@@ -764,5 +800,6 @@
       })();
     </script>
     <script type="module" src="./src/signup.js"></script>
+    <script type="module" src="./src/comments.js"></script>
   </body>
 </html>

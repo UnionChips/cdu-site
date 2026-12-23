@@ -727,6 +727,7 @@ h2 {
 }
 
 .fields input,
+.fields textarea,
 .band-more input {
   display: block;
   width: 100%;
@@ -738,6 +739,11 @@ h2 {
   color: var(--navy);
   font: inherit;
   font-weight: 400;
+}
+
+.fields textarea {
+  min-height: 9rem;
+  resize: vertical;
 }
 
 fieldset {
@@ -836,6 +842,7 @@ legend {
 #union-robot,
 #crews,
 #halls,
+#comments,
 #store,
 #stickers,
 #tshirts,
@@ -919,6 +926,52 @@ legend {
   .nodes {
     grid-template-columns: minmax(16rem, 0.85fr) minmax(0, 1.15fr);
     align-items: start;
+  }
+}
+
+.comments-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.comment-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.comment {
+  padding: 1.15rem 1.2rem 1.25rem;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--slate-soft);
+  border-top: 4px solid var(--red);
+}
+
+.comment-name {
+  margin-top: 0.45rem;
+  font-family: var(--slab);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.comment-body {
+  margin-top: 0.55rem;
+  color: var(--muted);
+}
+
+.comments-grid .signup .button {
+  width: 100%;
+}
+
+@media (min-width: 960px) {
+  .comments-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .comments-grid .signup .button {
+    width: auto;
   }
 }
 
@@ -1204,7 +1257,8 @@ legend {
 
 .filters input,
 .filters select,
-.signup .fields input {
+.signup .fields input,
+.signup .fields textarea {
   display: block;
   width: 100%;
   min-height: 44px;
