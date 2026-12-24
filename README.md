@@ -54,6 +54,23 @@ You need Node.js 22 or newer. `npm run dev` and `npm start` pass `--experimental
 
 A static upload of `dist/` still serves the pages, but it does not store sign-ups. Use `npm start` (or another host that runs that Node process) when the database should be live.
 
+## Comments
+
+The homepage Comments section sits after the Union Hall network and before the Store. Approved comments are the list in `public/comments.json`. The page shows that file. It does not publish a visitor's comment by itself.
+
+On GitHub Pages the comment form opens a prefilled email to Stum@ComputerDevelopersUnion.com. Stum reads the email and, if the comment should appear, adds it to `public/comments.json` and publishes the site again. No comment account or API key is required for this path.
+
+To add an approved comment, append an object to `comments` in `public/comments.json`:
+
+```json
+{
+  "name": "Visitor name",
+  "body": "The comment text."
+}
+```
+
+Use `"label": "Possible example"` only when the note should be marked as an example. The first comment on the page is Stum's possible example of Hall ownership. Keep a matching copy of that first comment in `index.html` so it still shows if the JSON file cannot load.
+
 ## Deploy on GitHub Pages
 
 Pushes to `main` run `.github/workflows/pages.yml`. That workflow builds with:
